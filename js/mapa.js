@@ -405,7 +405,8 @@
           return st.q.toLowerCase().trim().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
         }).sort(function (a, b) { return st.desc ? b.num - a.num : a.num - b.num; })
       : [];
-    $("#count").textContent = st.soPins ? PL.length + " PIN" : vis.length + " / " + LUTAS.length + (FL.length && st.futuros !== false ? " · " + futVis.length + (EN ? " future" : " futuros") : "");
+    // Total = conflitos + projetos futuros (Sílvia, 2 dez. 2026: "soma os 35 aos 190")
+    $("#count").textContent = st.soPins ? PL.length + " PIN" : (vis.length + futVis.length) + " / " + (LUTAS.length + FL.length);
     $("#list").innerHTML = st.soPins
       ? PL.map(function (p) {
           return '<button class="card card--pin" data-pin-id="' + p.id + '"><div>' +
@@ -487,7 +488,7 @@
     if ($("#h-pet")) $("#h-pet").textContent = $("#s-urg").textContent;
     if ($("#h-con")) $("#h-con").textContent = $("#s-sb").textContent;
     // Linha do topo: total de casos e singular/plural (Sílvia, 24 out. 2026: "1 consultas" não)
-    if ($("#h-tot")) $("#h-tot").textContent = LUTAS.length;
+    if ($("#h-tot")) $("#h-tot").textContent = LUTAS.length + (FUT ? FUT.length : 0);
     if ($("#h-fut") && FUT) $("#h-fut").textContent = FUT.length;
     var en = IDIOMA === "en";
     if ($("#h-pet-l")) $("#h-pet-l").textContent = $("#s-urg").textContent === "1" ? (en ? "open petition" : "petição aberta") : (en ? "open petitions" : "petições abertas");
