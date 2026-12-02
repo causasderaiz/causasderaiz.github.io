@@ -1433,3 +1433,10 @@ button.fx:active{transform:translate(2px,2px)}
   .searchrow{border-bottom:0}
   .hero{padding-bottom:12px}
 }
+
+/* Regiões: a lista abre por cima do mapa, sem empurrar os outros botões (Sílvia, 2 dez. 2026) */
+#jumps .regioes-lista,#jumps.aberto .regioes-lista{display:none}
+#jumps.aberto .regioes-lista{display:flex!important;flex-direction:column;gap:0;position:absolute;top:44px;left:0;z-index:900;flex-basis:auto;background:var(--paper);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);min-width:170px}
+#jumps.aberto .regioes-lista .jump{box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(23,26,18,.15)!important;background:var(--paper)!important;text-align:left;padding:9px 14px;margin:0;width:100%;align-self:stretch}
+#jumps.aberto .regioes-lista .jump:last-child{border-bottom:0!important}
+#jumps.aberto .regioes-lista .jump:hover{background:var(--green-bright)!important}

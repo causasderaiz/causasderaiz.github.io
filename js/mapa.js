@@ -309,6 +309,7 @@
     var ab = $("#jumps").classList.toggle("zaer-aberto");
     this.setAttribute("aria-expanded", ab ? "true" : "false");
   });
+  map.on("click", function () { $("#jumps").classList.remove("aberto"); $("#jumps").querySelector(".regioes-toggle").setAttribute("aria-expanded", "false"); });
   $("#jumps").querySelector(".regioes-toggle").addEventListener("click", function () {
     var ab = $("#jumps").classList.toggle("aberto");
     this.setAttribute("aria-expanded", ab ? "true" : "false");
