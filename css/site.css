@@ -1403,3 +1403,33 @@ td b{font-family:"Londrina Solid",cursive;font-size:22px;text-transform:uppercas
 .regioes-lista{display:none}
 .maptools.aberto .regioes-lista{display:flex;flex-direction:column;gap:6px;flex-basis:100%}
 #jumps.aberto .regioes-lista .jump{background:var(--paper)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:3px 3px 0 var(--line);align-self:flex-start}
+
+/* Mapa e telemóvel mais simples (Sílvia, 2 dez. 2026) */
+/* computador: temas e estados fechados atrás de "Filtrar por tema e estado" */
+.filtrar-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-top:3px solid var(--line);background:var(--paper);padding:14px 18px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.searchbar #chips{display:none}
+.searchbar.aberto #chips{display:flex}
+.searchbar.aberto .filtrar-toggle span{display:inline-block;transform:rotate(180deg)}
+/* zonas de aceleração num só botão */
+.zaer-lista{display:none}
+#jumps.zaer-aberto .zaer-lista{display:contents}
+.zaer-longo{display:none}.zaer-curto{display:inline}
+/* caixas dos números: botões */
+button.fx{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+button.fx:hover{transform:translate(-1px,-1px)}
+button.fx:active{transform:translate(2px,2px)}
+.fx--pet,.fx--pet b{color:var(--cream)}
+.fx--con b,.fx--fut b{color:var(--green)}
+/* telemóvel: só a pesquisa entre os números e o mapa; os números fazem de filtros */
+@media(max-width:760px){
+  .searchbar .filtrar-toggle,.searchbar .sep,.searchbar #reg,.searchbar #ord,.searchbar .go,.searchbar #estado,.searchbar #chips > .mono{display:none!important}
+  /* temas a um clique: uma fila que desliza para o lado (Sílvia, 2 dez. 2026: "quero tudo a um clique") */
+  .searchbar #chips,.searchbar.aberto #chips{display:flex!important;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:12px 14px;border-top:2px solid var(--line)}
+  .searchbar #chips::-webkit-scrollbar{display:none}
+  .searchbar #chips .chip{flex:0 0 auto;white-space:nowrap}
+  .searchbar #chips .chip--vazio{display:none}
+  .searchrow .field > .mono{display:none}
+  .searchrow .field{border-bottom:0;min-height:58px}
+  .searchrow{border-bottom:0}
+  .hero{padding-bottom:12px}
+}

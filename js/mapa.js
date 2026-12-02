@@ -267,18 +267,17 @@
     '<button class="jump regioes-toggle" type="button" aria-expanded="false">' + (IDIOMA === "en" ? "Regions" : "Regiões") + ' ▾</button>' +
     '<span class="regioes-lista">' + Object.keys(VISTAS).map(function (k) { return '<button class="jump" data-k="' + k + '">' + k + "</button>"; }).join("") + "</span>" +
     '<span class="camadas" id="camadas" role="group" aria-label="Estilo do mapa"><button type="button" data-camada="mapa" aria-pressed="false">Mapa</button><button type="button" data-camada="satelite" aria-pressed="true">Satélite</button><button type="button" data-camada="orto" aria-pressed="false">' + (IDIOMA === "en" ? "Orthophoto" : "Ortofoto") + '</button><select class="orto-ano" id="ortoAno" aria-label="' + (IDIOMA === "en" ? "Orthophoto year" : "Ano da ortofoto") + '" hidden>' + ORTOS.map(function (o, i) { return '<option value="' + i + '">' + o[0] + (o[3] ? " (" + o[3][IDIOMA === "en" ? 1 : 0] + ")" : "") + "</option>"; }).join("") + '</select></span>' +
-    '<button class="jump" id="geoBtn" type="button" title="Google Earth">🌍 Google Earth</button>' +
     // Zonas de aceleração de renováveis aprovadas (RCM 172-A/2026), camadas opcionais (Sílvia, 4 e 12 nov. 2026).
     // Só há a imagem oficial da DGT: reprojetada para o mapa, localização aproximada (~0,5 km).
+    '<button class="jump zaer-toggle" type="button" aria-expanded="false">' + (IDIOMA === "en" ? "Acceleration zones" : "Zonas de aceleração") + ' ▾</button><span class="zaer-lista">' +
     '<button class="jump jump--zaer" data-zaer="solar" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: solar</span><span class="zaer-curto">Solar zones</span>' : '<span class="zaer-longo">Zonas de aceleração: solar</span><span class="zaer-curto">Zonas solares</span>') + '</button>' +
-    '<button class="jump jump--zaer" data-zaer="eolica" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: wind</span><span class="zaer-curto">Wind zones</span>' : '<span class="zaer-longo">Zonas de aceleração: eólica</span><span class="zaer-curto">Zonas eólicas</span>') + '</button>';
+    '<button class="jump jump--zaer" data-zaer="eolica" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: wind</span><span class="zaer-curto">Wind zones</span>' : '<span class="zaer-longo">Zonas de aceleração: eólica</span><span class="zaer-curto">Zonas eólicas</span>') + '</button>' + '</span>';
   $("#jumps").querySelectorAll(".jump[data-k]").forEach(function (b) {
     b.onclick = function () {
       $("#jumps").querySelectorAll(".jump[data-k]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       map.flyToBounds(VISTAS[b.dataset.k], { padding: [36, 36], duration: 0.8 });
     };
   });
-  $("#geoBtn").onclick = function () { window.open(googleEarthAreaUrl(), "_blank", "noopener"); };
   var ZAER_FONTE = IDIOMA === "en"
     ? 'Acceleration zones: <a href="https://ssaigt.dgterritorio.pt/" target="_blank" rel="noopener">official map (RCM 172-A/2026)</a>, approximate location'
     : 'Zonas de aceleração: <a href="https://ssaigt.dgterritorio.pt/" target="_blank" rel="noopener">mapa oficial (RCM 172-A/2026)</a>, localização aproximada';
@@ -305,6 +304,10 @@
       if (zaerDados) return aplica();
       fetch("/img-static/zaer/zaer.json?v=1").then(function (r) { return r.json(); }).then(function (d) { zaerDados = d; aplica(); });
     });
+  });
+  $("#jumps").querySelector(".zaer-toggle").addEventListener("click", function () {
+    var ab = $("#jumps").classList.toggle("zaer-aberto");
+    this.setAttribute("aria-expanded", ab ? "true" : "false");
   });
   $("#jumps").querySelector(".regioes-toggle").addEventListener("click", function () {
     var ab = $("#jumps").classList.toggle("aberto");
@@ -730,6 +733,21 @@
     clearTimeout(tt);
     tt = setTimeout(function () { el.classList.remove("on"); }, 2600);
   }
+
+  // Caixas dos números clicáveis (Sílvia, 2 dez. 2026): 226 abre o mapa; 191 e 35 abrem o separador; petições e consultas filtram
+  document.querySelectorAll(".faixa-num [data-ir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.dataset.ir;
+      $("#reset").click();
+      st.aba = k === "fut" ? "futuros" : "conflitos";
+      if (k === "pet" || k === "con") { var e = $("#estado").querySelector('[data-est="' + (k === "pet" ? "peticao" : "consulta") + '"]'); if (e) e.click(); }
+      render();
+      $("#list").scrollTop = 0;
+      var tel = window.innerWidth <= 760;
+      var alvo = (k === "tot" || !tel) ? $("#mapa") : $("aside.side");
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 64, behavior: "smooth" });
+    });
+  });
 
   // telemóvel: filtros recolhidos atrás do botão "Filtrar"
   (function () {
