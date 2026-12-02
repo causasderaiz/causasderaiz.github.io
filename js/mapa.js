@@ -271,9 +271,7 @@
     // Zonas de aceleração de renováveis aprovadas (RCM 172-A/2026), camadas opcionais (Sílvia, 4 e 12 nov. 2026).
     // Só há a imagem oficial da DGT: reprojetada para o mapa, localização aproximada (~0,5 km).
     '<button class="jump jump--zaer" data-zaer="solar" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: solar</span><span class="zaer-curto">Solar zones</span>' : '<span class="zaer-longo">Zonas de aceleração: solar</span><span class="zaer-curto">Zonas solares</span>') + '</button>' +
-    '<button class="jump jump--zaer" data-zaer="eolica" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: wind</span><span class="zaer-curto">Wind zones</span>' : '<span class="zaer-longo">Zonas de aceleração: eólica</span><span class="zaer-curto">Zonas eólicas</span>') + '</button>' +
-    // ligação à BRAVA, Rede de Resistência Rural (pedido da Sílvia, 9 out. 2026): abre o site deles
-    '<a class="jump jump--brava" href="https://rederesistenciarural.org" target="_blank" rel="noopener"><img src="/img-static/parceiros/brava.svg" alt="BRAVA" width="52" height="17"> ' + (IDIOMA === "en" ? "Collectives" : "Coletivos") + ' ↗</a>';
+    '<button class="jump jump--zaer" data-zaer="eolica" type="button" aria-pressed="false">' + (IDIOMA === "en" ? '<span class="zaer-longo">Acceleration zones: wind</span><span class="zaer-curto">Wind zones</span>' : '<span class="zaer-longo">Zonas de aceleração: eólica</span><span class="zaer-curto">Zonas eólicas</span>') + '</button>';
   $("#jumps").querySelectorAll(".jump[data-k]").forEach(function (b) {
     b.onclick = function () {
       $("#jumps").querySelectorAll(".jump[data-k]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
