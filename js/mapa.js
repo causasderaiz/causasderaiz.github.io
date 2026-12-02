@@ -417,7 +417,13 @@
             '<div class="who-min">' + p.estado[IDIOMA === "en" ? 1 : 0] + "</div></div></button>";
         }).join("")
       : vis.length || futVis.length
-      ? vis
+      ? (function (cs, fs) {
+          // Projetos futuros logo a seguir às petições e consultas abertas, no meio dos outros, não no fim
+          // (Sílvia, 2 dez. 2026: "onde estão no scroll de lado?")
+          var corte = (st.porNum || st.est !== "todas") ? (st.desc ? 0 : cs.length)
+            : vis.filter(function (c) { var t = acaoTipo(c); return (t === "peticao" && c.est !== "vitoria") || c.est === "consulta" || t === "consulta"; }).length;
+          return cs.slice(0, corte).join("") + fs.join("") + cs.slice(corte).join("");
+        })(vis
           .map(function (c, i) {
             var img = imgTagAttrs(c);
             var badge = estadoBadge(c);
@@ -435,8 +441,7 @@
               '<div class="who-min">' + c.quem.join(" · ") + "</div>" +
               "</div></button>"
             );
-          })
-          .join("") +
+          }),
         futVis.map(function (p) {
           var n = "P" + String(p.num).padStart(2, "0");
           return '<button class="card card--futuro" data-fut="' + p.num + '">' +
@@ -448,7 +453,7 @@
             '<div class="loc">' + escHtml(p.local) + "</div>" +
             (p.promotor ? '<div class="who-min">' + escHtml(p.promotor) + "</div>" : "") +
             "</div></button>";
-        }).join("")
+        }))
       : resPesq && resPesq.ids && !resPesq.total
       ? '<div class="empty"><p class="disp" style="font-size:28px">' + UI.lista.nadaTitulo + "</p>" +
         "<p>" + escHtml(UI.lista.semCasosCom.replace("{q}", st.q.trim())) + "</p>" +
