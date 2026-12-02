@@ -646,6 +646,15 @@
     $("#panel").classList.add("open"); $("#panel").setAttribute("aria-hidden", "false");
     $("#scrim").classList.add("on");
   }
+  // Link direto para um projeto futuro: causasderaiz.org/#P15 abre a ficha (Sílvia, 2 dez. 2026: "onde está o link deste conflito?").
+  function abrirFuturoDoLink() {
+    var m = /^#P(\d+)$/i.exec(location.hash || "");
+    if (!m) return;
+    var p = FUT.find(function (x) { return x.num === Number(m[1]); });
+    if (p) setTimeout(function () { openFuturo(p); }, 400);
+  }
+  abrirFuturoDoLink();
+  window.addEventListener("hashchange", abrirFuturoDoLink);
   function closePanel() {
     $("#panel").classList.remove("open"); $("#panel").setAttribute("aria-hidden", "true");
     $("#scrim").classList.remove("on"); st.sel = null;
