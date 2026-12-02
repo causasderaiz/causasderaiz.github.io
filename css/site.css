@@ -1422,12 +1422,7 @@ button.fx:active{transform:translate(2px,2px)}
 .fx--con b,.fx--fut b{color:var(--green)}
 /* telemóvel: só a pesquisa entre os números e o mapa; os números fazem de filtros */
 @media(max-width:760px){
-  .searchbar .filtrar-toggle,.searchbar .sep,.searchbar #reg,.searchbar #ord,.searchbar .go,.searchbar #estado,.searchbar #chips > .mono{display:none!important}
-  /* temas a um clique: uma fila que desliza para o lado (Sílvia, 2 dez. 2026: "quero tudo a um clique") */
-  .searchbar #chips,.searchbar.aberto #chips{display:flex!important;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:12px 14px;border-top:2px solid var(--line)}
-  .searchbar #chips::-webkit-scrollbar{display:none}
-  .searchbar #chips .chip{flex:0 0 auto;white-space:nowrap}
-  .searchbar #chips .chip--vazio{display:none}
+  .searchbar .filtrar-toggle,.searchbar .sep,.searchbar #reg,.searchbar #ord,.searchbar .go,.searchbar #estado,.searchbar #chips,.searchbar.aberto #chips{display:none!important}
   .searchrow .field > .mono{display:none}
   .searchrow .field{border-bottom:0;min-height:58px}
   .searchrow{border-bottom:0}
