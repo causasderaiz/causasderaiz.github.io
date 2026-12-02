@@ -202,10 +202,19 @@
 
   var SATELITE_MIN_ZOOM = 4; // permite afastar até ver Madeira e Açores
   var satelite = L.tileLayer("https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    minZoom: SATELITE_MIN_ZOOM, maxZoom: 19,
+    minZoom: 3, maxZoom: 19,
     attribution: "© Esri, Maxar, Earthstar Geographics",
   }).addTo(map);
+  // O mapa não sai da Península Ibérica, Madeira e Açores (Sílvia, 2 dez. 2026: "o mapa não anda pelo mundo")
+  var LIMITES = L.latLngBounds([29.8, -32.5], [44.6, 4.6]);
+  // no telemóvel (ecrã estreito e alto) o mínimo é a Península; as ilhas ficam a um arrasto ou em "Regiões"
+  var PENINSULA = L.latLngBounds([35.8, -10.2], [43.9, 3.4]);
+  function zoomMinimo() { if (!map.getSize().x) return 4; return Math.max(3, Math.floor(map.getBoundsZoom(map.getSize().x < 700 ? PENINSULA : LIMITES, false) * 4) / 4); }
+  SATELITE_MIN_ZOOM = zoomMinimo();
+  map.setMaxBounds(LIMITES.pad(0.05));
+  map.options.maxBoundsViscosity = 1;
   map.setMinZoom(SATELITE_MIN_ZOOM);
+  window.addEventListener("resize", function () { SATELITE_MIN_ZOOM = zoomMinimo(); map.setMinZoom(SATELITE_MIN_ZOOM); });
   // Ortofotos oficiais da DGT (WMS geo.dgterritorio.gov.pt, CC BY 4.0), Portugal continental (Sílvia, 20 nov. 2026).
   // Crédito obrigatório pela licença: "Informação geográfica cedida pela Direção-Geral do Território".
   // Por baixo fica o satélite Esri (ilhas e fora do continente). Se a DGT não responder, volta sozinho ao satélite.
@@ -335,11 +344,12 @@
       if (map.hasLayer(osm)) map.removeLayer(osm);
       if (!map.hasLayer(satelite)) satelite.addTo(map);
     } else {
-      map.setMinZoom(0);
+      map.setMinZoom(SATELITE_MIN_ZOOM);
       if (map.hasLayer(satelite)) map.removeLayer(satelite);
       if (!map.hasLayer(osm)) osm.addTo(map);
     }
     document.getElementById("map").classList.toggle("tema-classico", !querSatelite);
+    if (!LIMITES.contains(map.getCenter())) map.fitBounds(VISTAS[UI.busca.todoPais], { padding: [28, 28] });
   });
   $("#ortoAno").addEventListener("change", function () {
     ortoAno = +this.value;
