@@ -470,6 +470,7 @@
     $("#n-org").textContent = new Set(LUTAS.flatMap(function (c) { return c.quem || []; }).map(function (q) { return q.trim(); }).filter(Boolean)).size;
     $("#n-reg").textContent = new Set(LUTAS.map(function (c) { return c.reg; })).size;
     if (typeof filtrarPins === "function" && marcadoresPins) filtrarPins();
+    if (typeof filtrarFuturos === "function") filtrarFuturos();
   }
   function hi(id, on) {
     var m = markers[id];
@@ -593,6 +594,53 @@
       (caso ? '<div class="actions"><a class="btn btn--sm btn--green" href="/' + caso.id + (EN ? "-en" : "") + '.html" target="_blank" rel="noopener">' + (EN ? "See the related case" : "Ver o caso relacionado") + ": " + escHtml(caso.t) + "</a></div>" : "") +
       '<div class="section-lbl"><span class="mono">' + UI.painel.fontes + "</span></div>" +
       '<ol class="fontes">' + p.fontes.map(function (f) { return '<li><a href="' + f.url + '" target="_blank" rel="noopener">' + f[IDIOMA] + "</a></li>"; }).join("") + "</ol></div>";
+    $("#panel").classList.add("open"); $("#panel").setAttribute("aria-hidden", "false");
+    $("#scrim").classList.add("on");
+  }
+  // Futuro do território (Sílvia, 2 dez. 2026): projetos futuros de energia, data centers e hidrogénio, mesmo sem
+  // contestação. Camada própria, separada dos conflitos: círculo cinzento transparente com rebordo tracejado, sem número.
+  // Dados: src/_data/futuros.json (scripts/geo/gerar-futuros.py, a partir do Excel "Em observação").
+  var FUT = (window.FUTUROS_DATA || { lista: [] }).lista;
+  var FUT_TIPO = { solar: ["Solar", "Solar"], eolica: ["Eólica", "Wind"], hibrido: ["Híbrido", "Hybrid"], datacenter: ["Data center", "Data centre"], hidrogenio: ["Hidrogénio", "Hydrogen"] };
+  var camadaFuturos = L.layerGroup().addTo(map);
+  if (EN) FUT.forEach(function (p) { if (p.en) Object.keys(p.en).forEach(function (k) { p[k] = p.en[k]; }); });
+  var marcadoresFuturos = FUT.map(function (p) {
+    var m = L.marker(p.ll, { icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: '<span class="futuro"></span>' }), title: p.nome, zIndexOffset: -800 }).addTo(camadaFuturos);
+    m.bindTooltip("<b>" + escHtml(p.nome) + "</b><br>" + escHtml(p.local) + "<br><i>" + (EN ? "Future project" : "Projeto futuro") + " · " + FUT_TIPO[p.camada][EN ? 1 : 0] + "</i>", { direction: "top", offset: [0, -12] });
+    m.on("click", function () { openFuturo(p); });
+    return { p: p, m: m };
+  });
+  function filtrarFuturos() {
+    if (!camadaFuturos) return;
+    var mostra = st.futuros !== false && !st.soPins && st.est === "todas" && !st.cats.size && !st.reg;
+    if (mostra && !map.hasLayer(camadaFuturos)) camadaFuturos.addTo(map);
+    if (!mostra && map.hasLayer(camadaFuturos)) map.removeLayer(camadaFuturos);
+  }
+  var futBtn = document.getElementById("futBtn");
+  if (futBtn) futBtn.onclick = function () { st.futuros = st.futuros === false; futBtn.setAttribute("aria-pressed", String(st.futuros)); filtrarFuturos(); };
+  function openFuturo(p) {
+    map.flyTo(p.ll, 11, { duration: 0.9 });
+    var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };
+    $(".panel-top .mono").textContent = EN ? "Future project" : "Projeto futuro";
+    $("#pbody").innerHTML =
+      '<div class="pad">' +
+      '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="futuro"></span><span class="mono">' + (EN ? "Future of the territory · " : "Futuro do território · ") + FUT_TIPO[p.camada][EN ? 1 : 0] + "</span></div>" +
+      "<h2>" + escHtml(p.nome) + "</h2>" +
+      '<div class="loc">' + escHtml(p.local) + "</div>" +
+      (p.prec === "exata" ? "" : '<p class="mono" style="color:var(--ink-soft);margin-top:6px">' + ({
+        parque: EN ? "Approximate location: the point marks the existing power plant that the project changes or sits next to." : "Localização aproximada: o ponto marca a central existente que o projeto muda ou ao lado da qual se instala.",
+        freguesia: EN ? "Approximate location: the point marks the parish (or parishes) named in the process, not the site." : "Localização aproximada: o ponto marca a freguesia (ou freguesias) indicada no processo, não o terreno.",
+        concelho: EN ? "Approximate location: the point marks the municipality, not the site." : "Localização aproximada: o ponto marca o concelho, não o terreno."
+      })[p.prec] + "</p>") +
+      '<div class="facts" style="margin-top:14px">' +
+      linha(EN ? "Type" : "Tipo", p.tipo) + linha(EN ? "Developer" : "Promotor", p.promotor) + linha(EN ? "Process" : "Processo", p.processo) +
+      "</div>" +
+      (p.sabe ? '<p style="margin-top:16px">' + escHtml(p.sabe) + "</p>" : "") +
+      '<div class="note">' + (EN
+        ? "Not (yet) an environmental conflict: we mark it so people know what is planned for their territory. Do you know more, or is there opposition? Write to us: "
+        : "Ainda não é um conflito ambiental: marcamo-lo para que se saiba o que está previsto para o território. Sabes mais, ou há contestação? Escreve-nos: ") + '<a href="mailto:geral@causasderaiz.org">geral@causasderaiz.org</a></div>' +
+      (p.link ? '<div class="section-lbl"><span class="mono">' + UI.painel.fontes + '</span></div><ol class="fontes"><li><a href="' + escHtml(p.link) + '" target="_blank" rel="noopener">' + escHtml(p.link.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a></li></ol>" : "") +
+      "</div>";
     $("#panel").classList.add("open"); $("#panel").setAttribute("aria-hidden", "false");
     $("#scrim").classList.add("on");
   }

@@ -1376,3 +1376,9 @@ td b{font-family:"Londrina Solid",cursive;font-size:22px;text-transform:uppercas
 
 /* seta 01 ↓ / N ↑ da lista (16 nov. 2026) */
 .side-head #dir,.side-head #count{white-space:nowrap}
+
+/* Futuro do território (Sílvia, 2 dez. 2026): cinzento transparente, rebordo tracejado */
+.futuro{display:inline-block;width:24px;height:24px;border-radius:50%;background:rgba(110,110,110,.45);border:2.5px dashed rgba(235,235,235,.95);box-sizing:border-box;box-shadow:0 0 0 1px rgba(60,60,60,.35)}
+.leg-futuro{all:unset;display:inline-flex;align-items:center;cursor:pointer}
+.leg-futuro .futuro{width:13px;height:13px;border-width:1.5px;margin-right:6px;vertical-align:-2px}
+.leg-futuro[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
