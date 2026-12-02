@@ -44,7 +44,7 @@
 @font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fontes/space-mono-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fontes/space-mono-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
-<link rel="stylesheet" href="/css/site.css?v=fc3b0fe189">
+<link rel="stylesheet" href="/css/site.css?v=ff6c70ccee">
 
 <link rel="preconnect" href="https://services.arcgisonline.com">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
@@ -96,7 +96,13 @@
       <p class="mono" style="margin:0 0 16px;font-size:20px">Portugal, Madeira and the Azores</p>
       <h1>Map of <span class="em">environmental</span> <span class="em2">conflicts</span></h1>
       <p class="lede">Portugal's environmental conflicts, place by place, with those facing them.</p>
-      <p class="estado-linha"><b id="h-tot">0</b> cases · <b id="h-pet">0</b> <span id="h-pet-l">open petitions</span> · <b id="h-con">0</b> <span id="h-con-l">open consultations</span> · updated December 2</p>
+      <div class="faixa-num">
+        <div class="fx fx--tot"><b id="h-tot">0</b><span>cases</span></div>
+        <div class="fx fx--pet"><b id="h-pet">0</b><span id="h-pet-l">open petitions</span></div>
+        <div class="fx fx--con"><b id="h-con">0</b><span id="h-con-l">open consultations</span></div>
+        <div class="fx fx--fut"><b id="h-fut">35</b><span>future projects</span></div>
+        <p class="fx-data mono">Updated December 2</p>
+      </div>
     </div>
     <div class="searchbar" id="busca">
       <div class="searchrow">
@@ -286,8 +292,16 @@ document.querySelectorAll(".videos .video").forEach(function (b) {
 .hero{background:var(--cream);border-bottom:0;padding:clamp(40px,5vw,72px) 0 28px}
 .hero h1{font-size:clamp(22px,7.2vw,92px);white-space:nowrap}
 .hero p.lede{font-size:clamp(18px,1.5vw,21px);max-width:46ch}
-.estado-linha{margin:18px 0 0;font-size:16px;color:var(--ink-soft)}
-.estado-linha b{color:var(--red-dark)}
+/* Faixa dos números (Sílvia, 2 dez. 2026): casos, petições, consultas e projetos futuros, com a data */
+.faixa-num{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:26px 0 0}
+.fx{display:flex;align-items:baseline;gap:10px;padding:10px 16px 9px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:var(--cream)}
+.fx b{font-family:"Londrina Solid",cursive;font-weight:400;font-size:44px;line-height:.9}
+.fx span{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;line-height:1.2}
+.fx--tot b{color:var(--line)}
+.fx--pet{background:var(--red);color:var(--cream)}
+.fx--con{background:var(--green-bright);color:var(--green)}
+.fx--fut{background:rgba(243,239,230,.82);border-style:dashed;border-color:#7fa592;box-shadow:4px 4px 0 rgba(14,63,38,.25);color:var(--green)}
+.fx-data{flex-basis:100%;margin:4px 0 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .searchbar{box-shadow:none;border:2px solid var(--line);border-radius:6px;overflow:hidden}
 .filters{border-top:1px solid rgba(23,26,18,.12)}
 .mono{letter-spacing:.06em}
@@ -302,7 +316,7 @@ document.querySelectorAll(".videos .video").forEach(function (b) {
 .sobregrid{grid-template-columns:1fr!important}
 .propose .cta-caso,.propose .cta-denuncia,.how .btn,.propose .btn,.sobrecurto .btn,.newsletter .btn,section .btn{box-shadow:none!important}
 .propose .cta-caso,.propose .cta-denuncia{border-width:2px!important;border-radius:6px}
-@media (max-width:700px){.alerta .mono{display:none}.estado-linha{font-size:15px}}
+@media (max-width:700px){.alerta .mono{display:none}.faixa-num{gap:8px}.fx{flex:1 1 calc(50% - 8px);padding:8px 10px;gap:8px}.fx b{font-size:34px}.fx span{font-size:10px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://causasderaiz.org/#site","name":"Causas de Raiz","url":"https://causasderaiz.org/","inLanguage":["pt-PT","en"],"publisher":{"@id":"https://causasderaiz.org/#org"}},{"@type":"Organization","@id":"https://causasderaiz.org/#org","name":"Causas de Raiz","url":"https://causasderaiz.org/","logo":"https://causasderaiz.org/img-static/apple-touch-icon.png","email":"geral@causasderaiz.org","sameAs":["https://www.instagram.com/terraaguafloresta/","https://www.facebook.com/profile.php?id=61593008168392","https://www.youtube.com/@causasderaiz","https://www.linkedin.com/in/causas-de-raiz-98b824441/"],"description":"An independent, non-profit citizen initiative mapping environmental struggles and conflicts in mainland Portugal, Madeira and the Azores."}]}
@@ -448,7 +462,7 @@ window.SINONIMOS = [["solar","fotovoltaica","fotovoltaico","painel solar","pain�
 </script>
 
 <script src="/js/pesquisa-mapa.js?v=f438291972"></script>
-<script src="/js/mapa.js?v=def4799344"></script>
+<script src="/js/mapa.js?v=a30b50fbe8"></script>
 
 </body>
 </html>

@@ -395,7 +395,17 @@
     var maxNum = LUTAS.reduce(function (m, c) { return Math.max(m, c.num || 0); }, 0);
     $("#dir").textContent = st.desc ? maxNum + " ↑" : "01 ↓";
     $("#dir").style.display = st.soPins ? "none" : "";
-    $("#count").textContent = st.soPins ? PL.length + " PIN" : vis.length + " / " + LUTAS.length;
+    // Projetos futuros também na lista e no contador, a seguir aos conflitos (Sílvia, 2 dez. 2026:
+    // "coloca no contador do mapa os casos do futuro para aparecerem no scroll como os outros")
+    var FL = FUT || [];
+    var futVis = (st.futuros !== false && !st.soPins && st.est === "todas" && !st.cats.size && !st.reg)
+      ? FL.filter(function (p) {
+          if (!st.q.trim()) return true;
+          var hay = [p.nome, p.local, p.tipo, p.promotor, p.processo, "P" + String(p.num).padStart(2, "0"), FUT_TIPO[p.camada] ? FUT_TIPO[p.camada].join(" ") : "", EN ? "future project" : "projeto futuro"].join(" ").toLowerCase();
+          return st.q.toLowerCase().trim().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+        }).sort(function (a, b) { return st.desc ? b.num - a.num : a.num - b.num; })
+      : [];
+    $("#count").textContent = st.soPins ? PL.length + " PIN" : vis.length + " / " + LUTAS.length + (FL.length && st.futuros !== false ? " · " + futVis.length + (EN ? " future" : " futuros") : "");
     $("#list").innerHTML = st.soPins
       ? PL.map(function (p) {
           return '<button class="card card--pin" data-pin-id="' + p.id + '"><div>' +
@@ -405,7 +415,7 @@
             '<div class="loc">' + escHtml(p.concelho) + "</div>" +
             '<div class="who-min">' + p.estado[IDIOMA === "en" ? 1 : 0] + "</div></div></button>";
         }).join("")
-      : vis.length
+      : vis.length || futVis.length
       ? vis
           .map(function (c, i) {
             var img = imgTagAttrs(c);
@@ -425,7 +435,19 @@
               "</div></button>"
             );
           })
-          .join("")
+          .join("") +
+        futVis.map(function (p) {
+          var n = "P" + String(p.num).padStart(2, "0");
+          return '<button class="card card--futuro" data-fut="' + p.num + '">' +
+            (p.foto ? '<img class="thumb" src="' + p.foto.replace(/\.jpg$/, "-800.jpg") + '" alt="' + escHtml(p.local) + '" loading="lazy">' : '<span class="thumb thumb--futuro"></span>') +
+            '<div><div class="row"><span class="mono" style="color:var(--ink-soft)">' + n + "</span>" +
+            '<span class="tag tag--futuro">' + (EN ? "Future project" : "Projeto futuro") + "</span>" +
+            '<span class="mono" style="color:var(--ink-soft)">' + (FUT_TIPO[p.camada] ? FUT_TIPO[p.camada][EN ? 1 : 0] : "") + "</span></div>" +
+            "<h3>" + escHtml(p.nome) + "</h3>" +
+            '<div class="loc">' + escHtml(p.local) + "</div>" +
+            (p.promotor ? '<div class="who-min">' + escHtml(p.promotor) + "</div>" : "") +
+            "</div></button>";
+        }).join("")
       : resPesq && resPesq.ids && !resPesq.total
       ? '<div class="empty"><p class="disp" style="font-size:28px">' + UI.lista.nadaTitulo + "</p>" +
         "<p>" + escHtml(UI.lista.semCasosCom.replace("{q}", st.q.trim())) + "</p>" +
@@ -439,6 +461,9 @@
     });
     $("#list").querySelectorAll(".card[data-pin-id]").forEach(function (b) {
       b.onclick = function () { var p = PL.find(function (x) { return x.id === b.dataset.pinId; }); if (p) openPin(p); };
+    });
+    $("#list").querySelectorAll(".card[data-fut]").forEach(function (b) {
+      b.onclick = function () { var p = FL.find(function (x) { return x.num === Number(b.dataset.fut); }); if (p) openFuturo(p); };
     });
     $("#list").querySelectorAll(".card[data-id]").forEach(function (b) {
       b.onclick = function () { openCausa(b.dataset.id); };
@@ -463,6 +488,7 @@
     if ($("#h-con")) $("#h-con").textContent = $("#s-sb").textContent;
     // Linha do topo: total de casos e singular/plural (Sílvia, 24 out. 2026: "1 consultas" não)
     if ($("#h-tot")) $("#h-tot").textContent = LUTAS.length;
+    if ($("#h-fut") && FUT) $("#h-fut").textContent = FUT.length;
     var en = IDIOMA === "en";
     if ($("#h-pet-l")) $("#h-pet-l").textContent = $("#s-urg").textContent === "1" ? (en ? "open petition" : "petição aberta") : (en ? "open petitions" : "petições abertas");
     if ($("#h-con-l")) $("#h-con-l").textContent = $("#s-sb").textContent === "1" ? (en ? "open consultation" : "consulta aberta") : (en ? "open consultations" : "consultas abertas");
@@ -617,7 +643,7 @@
     if (!mostra && map.hasLayer(camadaFuturos)) map.removeLayer(camadaFuturos);
   }
   var futBtn = document.getElementById("futBtn");
-  if (futBtn) futBtn.onclick = function () { st.futuros = st.futuros === false; futBtn.setAttribute("aria-pressed", String(st.futuros)); filtrarFuturos(); };
+  if (futBtn) futBtn.onclick = function () { st.futuros = st.futuros === false; futBtn.setAttribute("aria-pressed", String(st.futuros)); render(); };
   function openFuturo(p) {
     map.flyTo(p.ll, 11, { duration: 0.9 });
     var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };

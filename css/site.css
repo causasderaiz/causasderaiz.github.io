@@ -1384,3 +1384,7 @@ td b{font-family:"Londrina Solid",cursive;font-size:22px;text-transform:uppercas
 .leg-futuro[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .foto-credito-fut{margin:4px 16px 0;font-size:11px;color:var(--ink-soft)}
 .foto-credito-fut a{color:inherit}
+/* Projetos futuros na lista (2 dez. 2026): mesmo cartão, etiqueta creme com tracejado salva */
+.tag.tag--futuro{background:rgba(243,239,230,.82);border:2px dashed #7fa592;color:var(--green)}
+.card--futuro .thumb{opacity:.92}
+.thumb--futuro{display:block;border-style:dashed!important;border-color:#7fa592!important}
