@@ -670,6 +670,7 @@
       linha(EN ? "Type" : "Tipo", p.tipo) + linha(EN ? "Developer" : "Promotor", p.promotor) + linha(EN ? "Process" : "Processo", p.processo) +
       "</div>" +
       (p.sabe ? '<p style="margin-top:16px">' + escHtml(p.sabe) + "</p>" : "") +
+      '<p style="margin-top:16px"><a class="btn btn--green" href="/P' + String(p.num).padStart(2, "0") + (EN ? "-en" : "") + '.html">' + (EN ? "Open the full page" : "Abrir a ficha") + "</a></p>" +
       '<div class="note">' + (EN
         ? "Do you know more about this project, its impacts or the opposition to it? Write to us with a link or document: "
         : "Sabes mais sobre este projeto, os seus impactos ou a contestação? Escreve-nos com um link ou documento: ") + '<a href="mailto:geral@causasderaiz.org">geral@causasderaiz.org</a></div>' +
