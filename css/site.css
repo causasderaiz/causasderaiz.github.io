@@ -1382,3 +1382,5 @@ td b{font-family:"Londrina Solid",cursive;font-size:22px;text-transform:uppercas
 .leg-futuro{all:unset;display:inline-flex;align-items:center;cursor:pointer}
 .leg-futuro .futuro{width:16px;height:16px;border-width:1.5px;box-shadow:none;font-size:7px;margin-right:6px}
 .leg-futuro[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.foto-credito-fut{margin:4px 16px 0;font-size:11px;color:var(--ink-soft)}
+.foto-credito-fut a{color:inherit}

@@ -623,6 +623,8 @@
     var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };
     $(".panel-top .mono").textContent = (EN ? "Future project" : "Projeto futuro") + " P" + String(p.num).padStart(2, "0");
     $("#pbody").innerHTML =
+      (p.foto ? '<img class="panel-hero" src="' + p.foto.replace(/\.jpg$/, "-800.jpg") + '" srcset="' + p.foto.replace(/\.jpg$/, "-800.jpg") + " 800w, " + p.foto + ' 1600w" sizes="480px" alt="' + escHtml(p.local) + '">' +
+        (p.credito ? '<p class="foto-credito-fut">' + (p.pagina ? '<a href="' + escHtml(p.pagina) + '" target="_blank" rel="noopener">' + escHtml(p.credito) + "</a>" : escHtml(p.credito)) + "</p>" : "") : "") +
       '<div class="pad">' +
       '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="futuro">P' + String(p.num).padStart(2, "0") + '</span><span class="mono">' + (EN ? "Future project · " : "Projeto futuro · ") + FUT_TIPO[p.camada][EN ? 1 : 0] + "</span></div>" +
       "<h2>" + escHtml(p.nome) + "</h2>" +
