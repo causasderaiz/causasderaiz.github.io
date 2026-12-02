@@ -605,8 +605,8 @@
   var camadaFuturos = L.layerGroup().addTo(map);
   if (EN) FUT.forEach(function (p) { if (p.en) Object.keys(p.en).forEach(function (k) { p[k] = p.en[k]; }); });
   var marcadoresFuturos = FUT.map(function (p) {
-    var m = L.marker(p.ll, { icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: '<span class="futuro"></span>' }), title: p.nome, zIndexOffset: -800 }).addTo(camadaFuturos);
-    m.bindTooltip("<b>" + escHtml(p.nome) + "</b><br>" + escHtml(p.local) + "<br><i>" + (EN ? "Future project" : "Projeto futuro") + " · " + FUT_TIPO[p.camada][EN ? 1 : 0] + "</i>", { direction: "top", offset: [0, -12] });
+    var m = L.marker(p.ll, { icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17], html: '<span class="futuro">P' + String(p.num).padStart(2, "0") + "</span>" }), title: p.nome, zIndexOffset: -300 }).addTo(camadaFuturos);
+    m.bindTooltip("<b>P" + String(p.num).padStart(2, "0") + " · " + escHtml(p.nome) + "</b><br>" + escHtml(p.local) + "<br><i>" + (EN ? "Future project" : "Projeto futuro") + " · " + FUT_TIPO[p.camada][EN ? 1 : 0] + "</i>", { direction: "top", offset: [0, -18] });
     m.on("click", function () { openFuturo(p); });
     return { p: p, m: m };
   });
@@ -621,10 +621,10 @@
   function openFuturo(p) {
     map.flyTo(p.ll, 11, { duration: 0.9 });
     var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };
-    $(".panel-top .mono").textContent = EN ? "Future project" : "Projeto futuro";
+    $(".panel-top .mono").textContent = (EN ? "Future project" : "Projeto futuro") + " P" + String(p.num).padStart(2, "0");
     $("#pbody").innerHTML =
       '<div class="pad">' +
-      '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="futuro"></span><span class="mono">' + (EN ? "Future of the territory · " : "Futuro do território · ") + FUT_TIPO[p.camada][EN ? 1 : 0] + "</span></div>" +
+      '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="futuro">P' + String(p.num).padStart(2, "0") + '</span><span class="mono">' + (EN ? "Future project · " : "Projeto futuro · ") + FUT_TIPO[p.camada][EN ? 1 : 0] + "</span></div>" +
       "<h2>" + escHtml(p.nome) + "</h2>" +
       '<div class="loc">' + escHtml(p.local) + "</div>" +
       (p.prec === "exata" ? "" : '<p class="mono" style="color:var(--ink-soft);margin-top:6px">' + ({
@@ -637,8 +637,8 @@
       "</div>" +
       (p.sabe ? '<p style="margin-top:16px">' + escHtml(p.sabe) + "</p>" : "") +
       '<div class="note">' + (EN
-        ? "Not (yet) an environmental conflict: we mark it so people know what is planned for their territory. Do you know more, or is there opposition? Write to us: "
-        : "Ainda não é um conflito ambiental: marcamo-lo para que se saiba o que está previsto para o território. Sabes mais, ou há contestação? Escreve-nos: ") + '<a href="mailto:geral@causasderaiz.org">geral@causasderaiz.org</a></div>' +
+        ? "Do you know more about this project, its impacts or the opposition to it? Write to us with a link or document: "
+        : "Sabes mais sobre este projeto, os seus impactos ou a contestação? Escreve-nos com um link ou documento: ") + '<a href="mailto:geral@causasderaiz.org">geral@causasderaiz.org</a></div>' +
       (p.link ? '<div class="section-lbl"><span class="mono">' + UI.painel.fontes + '</span></div><ol class="fontes"><li><a href="' + escHtml(p.link) + '" target="_blank" rel="noopener">' + escHtml(p.link.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a></li></ol>" : "") +
       "</div>";
     $("#panel").classList.add("open"); $("#panel").setAttribute("aria-hidden", "false");
