@@ -1388,3 +1388,12 @@ td b{font-family:"Londrina Solid",cursive;font-size:22px;text-transform:uppercas
 .tag.tag--futuro{background:rgba(243,239,230,.82);border:2px dashed #7fa592;color:var(--green)}
 .card--futuro .thumb{opacity:.92}
 .thumb--futuro{display:block;border-style:dashed!important;border-color:#7fa592!important}
+
+/* Separadores da lista: Conflitos hoje / Projetos futuros (Sílvia, 2 dez. 2026) */
+.abas{display:flex;border-bottom:3px solid var(--line)}
+.aba{flex:1;padding:12px 10px;font:inherit;font-weight:700;font-size:15px;background:var(--paper);color:var(--ink-soft);border:0;border-right:3px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.aba:last-child{border-right:0}
+.aba b{font-weight:400;font-size:13px}
+.aba[aria-selected="true"]{background:var(--green);color:#fff}
+.aba--fut[aria-selected="true"]{background:#dfe9e2;color:var(--green);box-shadow:inset 0 0 0 2px #7fa592}
+.aba:not([aria-selected="true"]):hover{color:var(--ink)}

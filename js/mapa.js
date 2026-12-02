@@ -38,7 +38,7 @@
   var CATLBL = TAX.categorias[IDIOMA];
   // categoria principal ou uma das secundárias (cat2 é uma lista)
   function temCat(c, k) { return c.cat === k || (c.cat2 || []).indexOf(k) !== -1; }
-  var st = { q: "", reg: "", est: "todas", cats: new Set(), ord: "prazo", sel: null, desc: false, porNum: false };
+  var st = { q: "", reg: "", est: "todas", cats: new Set(), ord: "prazo", sel: null, desc: false, porNum: false, aba: "conflitos" };
   // pesquisa (#q): ver pesquisa-mapa.js e src/_data/sinonimos.json
   // o índice da pesquisa só se constrói quando alguém escreve (não pesa no arranque)
   var PESQ = null;
@@ -145,10 +145,11 @@
   $("#q").addEventListener("focus", carregarFichas);
   $("#reg").onchange = function (ev) { st.reg = ev.target.value; render(); };
   $("#ord").onchange = function (ev) { st.ord = ev.target.value; st.porNum = false; render(); };
-  $("#dir").onclick = function () { st.desc = !st.desc; st.porNum = true; render(); };
+  // Cada separador com a sua ordem (Sílvia, 2 dez. 2026: "cada um com o seu scroll ascendente e descendente")
+  $("#dir").onclick = function () { if (st.aba === "futuros") st.descFut = !st.descFut; else { st.desc = !st.desc; st.porNum = true; } render(); };
   $("#go").onclick = function () { window.scrollTo({ top: $("#mapa").offsetTop - 64, behavior: "smooth" }); };
   $("#reset").onclick = function () {
-    st.q = ""; resPesq = null; st.reg = ""; st.est = "todas"; st.cats.clear(); st.ord = "prazo"; st.desc = false; st.porNum = false;
+    st.q = ""; resPesq = null; st.reg = ""; st.est = "todas"; st.cats.clear(); st.ord = "prazo"; st.desc = false; st.descFut = false; st.porNum = false;
     $("#q").value = ""; $("#reg").value = ""; $("#ord").value = "prazo";
     st.soPins = false;
     $("#chips").querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
@@ -398,15 +399,29 @@
     // Projetos futuros também na lista e no contador, a seguir aos conflitos (Sílvia, 2 dez. 2026:
     // "coloca no contador do mapa os casos do futuro para aparecerem no scroll como os outros")
     var FL = FUT || [];
-    var futVis = (st.futuros !== false && !st.soPins && st.est === "todas" && !st.cats.size && !st.reg)
+    // Dois separadores na lista: "Conflitos hoje" e "Projetos futuros" (Sílvia, 2 dez. 2026: "para que se distingam e não seja muito longo o scroll")
+    var futVis = !st.soPins
       ? FL.filter(function (p) {
           if (!st.q.trim()) return true;
           var hay = [p.nome, p.local, p.tipo, p.promotor, p.processo, "P" + String(p.num).padStart(2, "0"), FUT_TIPO[p.camada] ? FUT_TIPO[p.camada].join(" ") : "", EN ? "future project" : "projeto futuro"].join(" ").toLowerCase();
           return st.q.toLowerCase().trim().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
-        }).sort(function (a, b) { return st.desc ? b.num - a.num : a.num - b.num; })
+        }).sort(function (a, b) { return st.descFut ? b.num - a.num : a.num - b.num; })
       : [];
     // Total = conflitos + projetos futuros (Sílvia, 2 dez. 2026: "soma os 35 aos 190")
-    $("#count").textContent = st.soPins ? PL.length + " PIN" : (vis.length + futVis.length) + " / " + (LUTAS.length + FL.length);
+    if ($("#aba-n-conf")) $("#aba-n-conf").textContent = vis.length;
+    if ($("#aba-n-fut")) $("#aba-n-fut").textContent = futVis.length;
+    if ($("#abas")) {
+      $("#abas").style.display = st.soPins ? "none" : "";
+      $("#abas").querySelectorAll(".aba").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.aba === st.aba)); });
+    }
+    var naFut = st.aba === "futuros";
+    $("#count").textContent = st.soPins ? PL.length + " PIN" : naFut ? futVis.length + " / " + FL.length : vis.length + " / " + LUTAS.length;
+    $("#dir").style.display = st.soPins ? "none" : "";
+    if (naFut) {
+      var maxFut = FL.reduce(function (m, p) { return Math.max(m, p.num || 0); }, 0);
+      $("#dir").textContent = st.descFut ? "P" + String(maxFut).padStart(2, "0") + " ↑" : "P01 ↓";
+    }
+    if (naFut) vis = []; else futVis = [];
     $("#list").innerHTML = st.soPins
       ? PL.map(function (p) {
           return '<button class="card card--pin" data-pin-id="' + p.id + '"><div>' +
@@ -504,6 +519,16 @@
     if (typeof filtrarPins === "function" && marcadoresPins) filtrarPins();
     if (typeof filtrarFuturos === "function") filtrarFuturos();
   }
+  if ($("#abas")) $("#abas").querySelectorAll(".aba").forEach(function (b) {
+    // Cada separador guarda o sítio onde se estava na lista
+    b.onclick = function () {
+      if (b.dataset.aba === st.aba) return;
+      st.scrollAba = st.scrollAba || {};
+      st.scrollAba[st.aba] = $("#list").scrollTop;
+      st.aba = b.dataset.aba; render();
+      $("#list").scrollTop = st.scrollAba[st.aba] || 0;
+    };
+  });
   function hi(id, on) {
     var m = markers[id];
     if (!m) return;
@@ -511,6 +536,7 @@
     if (el) el.querySelector(".pin").classList.toggle("on", on);
   }
   function openCausa(id, jaPedidas) {
+    if (st.aba !== "conflitos" && !st.soPins) { st.aba = "conflitos"; render(); }
     if (!FICHAS && !jaPedidas) { carregarFichas().then(function () { openCausa(id, true); }); return; }
     var c = LUTAS.find(function (x) { return x.id === id; });
     st.sel = id;
@@ -651,6 +677,7 @@
   var futBtn = document.getElementById("futBtn");
   if (futBtn) futBtn.onclick = function () { st.futuros = st.futuros === false; futBtn.setAttribute("aria-pressed", String(st.futuros)); render(); };
   function openFuturo(p) {
+    if (st.aba !== "futuros") { st.aba = "futuros"; render(); }
     map.flyTo(p.ll, 11, { duration: 0.9 });
     var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };
     $(".panel-top .mono").textContent = (EN ? "Future project" : "Projeto futuro") + " P" + String(p.num).padStart(2, "0");
