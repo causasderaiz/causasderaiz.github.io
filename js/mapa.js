@@ -751,6 +751,8 @@
       var k = b.dataset.ir;
       $("#reset").click();
       st.aba = k === "fut" ? "futuros" : "conflitos";
+      // 191: a lista toda por número (01, 02, 03…), não com as petições primeiro (Sílvia, 2 dez. 2026)
+      if (k === "conf" || k === "tot") { st.porNum = true; st.desc = false; }
       if (k === "pet" || k === "con") { var e = $("#estado").querySelector('[data-est="' + (k === "pet" ? "peticao" : "consulta") + '"]'); if (e) e.click(); }
       render();
       $("#list").scrollTop = 0;
