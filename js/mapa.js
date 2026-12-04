@@ -560,6 +560,8 @@
     var img = imgTagAttrs(c);
     var acaoLabel = c.petLabel ? c.petLabel.replace(/^[^A-Za-zÀ-ú]+/, "").replace(/\s*→\s*$/, "") : "";
     var acao = c.pet ? '<a class="btn btn--ink" href="' + c.pet + '" target="_blank" rel="noopener">' + acaoLabel + "</a>" : "";
+    var disc = (window.DISCORDANCIAS || {})[c.id];
+    if (disc) acao += '<a class="btn btn--green" href="' + disc + '">Texto para discordar</a>';
     var badge = estadoBadge(c);
     $(".panel-top .mono").textContent = UI.painel.fichaDoCaso;
     $("#pbody").innerHTML =
@@ -737,7 +739,7 @@
       if (p) setTimeout(function () { openFuturo(p); }, 400);
       return;
     }
-    if (st.sel !== h && LUTAS.some(function (x) { return x.id === h; })) setTimeout(function () { openCausa(h); }, 400);
+    if (st.sel !== h && LUTAS.some(function (x) { return x.id === h; })) setTimeout(function () { openCausa(h); }, 150);
   }
   abrirFuturoDoLink();
   window.addEventListener("hashchange", abrirFuturoDoLink);
