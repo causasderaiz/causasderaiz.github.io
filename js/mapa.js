@@ -560,8 +560,7 @@
     var img = imgTagAttrs(c);
     var acaoLabel = c.petLabel ? c.petLabel.replace(/^[^A-Za-zÀ-ú]+/, "").replace(/\s*→\s*$/, "") : "";
     var acao = c.pet ? '<a class="btn btn--ink" href="' + c.pet + '" target="_blank" rel="noopener">' + acaoLabel + "</a>" : "";
-    var disc = (window.DISCORDANCIAS || {})[c.id];
-    if (disc) acao += '<a class="btn btn--green" href="' + disc + '">Texto para discordar</a>';
+    if ((window.DISCORDANCIAS || []).indexOf(c.id) !== -1) acao += '<a class="btn btn--green" href="/discordancia-' + c.id + '.html">Texto para discordar</a>';
     var badge = estadoBadge(c);
     $(".panel-top .mono").textContent = UI.painel.fichaDoCaso;
     $("#pbody").innerHTML =
