@@ -552,7 +552,9 @@
     if (st.aba !== "conflitos" && !st.soPins) { st.aba = "conflitos"; render(); }
     if (!FICHAS && !jaPedidas) { carregarFichas().then(function () { openCausa(id, true); }); return; }
     var c = LUTAS.find(function (x) { return x.id === id; });
+    if (!c) return;
     st.sel = id;
+    marcarEndereco("#" + id);
     if (c.ll) map.flyTo(c.ll, c.reg === "madeira" || c.reg === "acores" ? 9 : 10, { duration: 0.9 });
     var F = (FICHAS || {})[c.id] || { corpo: "", fontes: [], stat: "", link: "", linkL: "" };
     var img = imgTagAttrs(c);
@@ -691,6 +693,7 @@
   if (futBtn) futBtn.onclick = function () { st.futuros = st.futuros === false; futBtn.setAttribute("aria-pressed", String(st.futuros)); render(); };
   function openFuturo(p) {
     if (st.aba !== "futuros") { st.aba = "futuros"; render(); }
+    marcarEndereco("#P" + String(p.num).padStart(2, "0"));
     map.flyTo(p.ll, 11, { duration: 0.9 });
     var linha = function (rot, val) { return val ? '<div><span class="mono">' + rot + "</span><span>" + escHtml(val) + "</span></div>" : ""; };
     $(".panel-top .mono").textContent = (EN ? "Future project" : "Projeto futuro") + " P" + String(p.num).padStart(2, "0");
@@ -720,17 +723,28 @@
     $("#scrim").classList.add("on");
   }
   // Link direto para um projeto futuro: causasderaiz.org/#P15 abre a ficha (Sílvia, 2 dez. 2026: "onde está o link deste conflito?").
+  // A ficha aberta fica no endereço (#id ou #Pnn): ao refrescar a página, a ficha volta a abrir (Sílvia, 4 dez. 2026).
+  function marcarEndereco(h) {
+    if (location.hash === h || !window.history || !history.replaceState) return;
+    history.replaceState(null, "", location.pathname + location.search + h);
+  }
   function abrirFuturoDoLink() {
-    var m = /^#P(\d+)$/i.exec(location.hash || "");
-    if (!m) return;
-    var p = FUT.find(function (x) { return x.num === Number(m[1]); });
-    if (p) setTimeout(function () { openFuturo(p); }, 400);
+    var h = decodeURIComponent((location.hash || "").slice(1));
+    if (!h) return;
+    var m = /^P(\d+)$/i.exec(h);
+    if (m) {
+      var p = FUT.find(function (x) { return x.num === Number(m[1]); });
+      if (p) setTimeout(function () { openFuturo(p); }, 400);
+      return;
+    }
+    if (st.sel !== h && LUTAS.some(function (x) { return x.id === h; })) setTimeout(function () { openCausa(h); }, 400);
   }
   abrirFuturoDoLink();
   window.addEventListener("hashchange", abrirFuturoDoLink);
   function closePanel() {
     $("#panel").classList.remove("open"); $("#panel").setAttribute("aria-hidden", "true");
     $("#scrim").classList.remove("on"); st.sel = null;
+    if (location.hash && window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     render();
   }
   $("#close").onclick = closePanel;
