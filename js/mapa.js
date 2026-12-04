@@ -582,7 +582,7 @@
       '<div class="actions">' +
       (c.ll ? '<a class="btn btn--sm" href="' + googleEarthUrl(c) + '" target="_blank" rel="noopener">' + UI.painel.googleEarth + "</a>" : "") +
       '<button class="btn btn--sm" id="sharelink">' + UI.painel.copiarLink + "</button>" +
-      '<a class="btn btn--sm btn--green" href="/' + c.id + (IDIOMA === "en" ? "-en" : "") + '.html" target="_blank" rel="noopener">' + UI.painel.verFichaCompleta + "</a>" +
+      '<a class="btn btn--sm btn--green" href="/' + c.id + (IDIOMA === "en" ? "-en" : "") + '.html"' + novoSeparador() + '>' + UI.painel.verFichaCompleta + "</a>" +
       "</div>" +
       (!c.pet ? '<div class="note">' + UI.painel.semAcaoImediata + "</div>" : "") +
       '<div class="section-lbl"><span class="mono">' + UI.painel.oQueEstaAcontecer + "</span></div>" +
@@ -666,7 +666,7 @@
         : "Sabes mais sobre este projeto, os seus impactos ou contestação? Escreve-nos com um link ou documento: ") : (EN
         ? "We do not yet have information on this project's impacts or on any opposition. Do you know something? Write to us with a link or document: "
         : "Ainda não temos informação sobre os impactos deste projeto nem sobre contestação. Sabes alguma coisa? Escreve-nos com um link ou documento: ")) + '<a href="mailto:geral@causasderaiz.org">geral@causasderaiz.org</a></div>' +
-      (caso ? '<div class="actions"><a class="btn btn--sm btn--green" href="/' + caso.id + (EN ? "-en" : "") + '.html" target="_blank" rel="noopener">' + (EN ? "See the related case" : "Ver o caso relacionado") + ": " + escHtml(caso.t) + "</a></div>" : "") +
+      (caso ? '<div class="actions"><a class="btn btn--sm btn--green" href="/' + caso.id + (EN ? "-en" : "") + '.html"' + novoSeparador() + '>' + (EN ? "See the related case" : "Ver o caso relacionado") + ": " + escHtml(caso.t) + "</a></div>" : "") +
       '<div class="section-lbl"><span class="mono">' + UI.painel.fontes + "</span></div>" +
       '<ol class="fontes">' + p.fontes.map(function (f) { return '<li><a href="' + f.url + '" target="_blank" rel="noopener">' + f[IDIOMA] + "</a></li>"; }).join("") + "</ol></div>";
     $("#panel").classList.add("open"); $("#panel").setAttribute("aria-hidden", "false");
@@ -725,6 +725,8 @@
     $("#scrim").classList.add("on");
   }
   // Link direto para um projeto futuro: causasderaiz.org/#P15 abre a ficha (Sílvia, 2 dez. 2026: "onde está o link deste conflito?").
+  // Ficha completa: separador novo só no computador; no telemóvel abre no mesmo, para o botão voltar funcionar (Sílvia, 4 dez. 2026).
+  function novoSeparador() { return window.matchMedia && window.matchMedia("(min-width: 900px)").matches ? ' target="_blank" rel="noopener"' : ""; }
   // A ficha aberta fica no endereço (#id ou #Pnn): ao refrescar a página, a ficha volta a abrir (Sílvia, 4 dez. 2026).
   function marcarEndereco(h) {
     if (location.hash === h || !window.history || !history.replaceState) return;
