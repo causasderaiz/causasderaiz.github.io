@@ -48,8 +48,20 @@
   }
   var resPesq = null;
   function escHtml(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+  // Pesquisa pelo número da ficha (Sílvia, 17 dez. 2026): "74", "nº 74", "#74" ou "conflito 74"
+  // mostram só esse conflito e abrem a ficha (os posts do Facebook dão o número em vez do link).
+  var tNum = null;
   function pesquisar(q) {
     st.q = q;
+    clearTimeout(tNum);
+    var m = /^\s*(?:conflit[oa]s?\s*|n\.?\s*[ºo°]?\s*)?#?\s*0*(\d{1,4})\s*$/i.exec(q);
+    var porN = m ? LUTAS.find(function (c) { return c.num === Number(m[1]); }) : null;
+    if (porN) {
+      resPesq = { ids: {}, total: 1, sugestoes: [] }; resPesq.ids[porN.id] = true;
+      render();
+      tNum = setTimeout(function () { openCausa(porN.id); }, 700);
+      return;
+    }
     var P = q.trim() ? indicePesquisa() : null;
     resPesq = P ? P.procurar(q) : null;
     render();
