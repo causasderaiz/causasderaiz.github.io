@@ -1435,3 +1435,7 @@ button.fx:active{transform:translate(2px,2px)}
 #jumps.aberto .regioes-lista .jump{box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(23,26,18,.15)!important;background:var(--paper)!important;text-align:left;padding:9px 14px;margin:0;width:100%;align-self:stretch}
 #jumps.aberto .regioes-lista .jump:last-child{border-bottom:0!important}
 #jumps.aberto .regioes-lista .jump:hover{background:var(--green-bright)!important}
+
+/* Redes no cabeçalho: bege por dentro, desenho vermelho (17 dez. 2026) */
+header.top nav .social a,.top nav .social a{background:#F5EEDF;color:#B83124;border-color:#F5EEDF}
+header.top nav .social a:hover,.top nav .social a:hover{background:#B83124;color:#F5EEDF;border-color:#F5EEDF}
