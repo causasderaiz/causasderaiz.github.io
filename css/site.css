@@ -1439,3 +1439,11 @@ button.fx:active{transform:translate(2px,2px)}
 /* Redes no cabeçalho: bege por dentro, desenho vermelho (17 dez. 2026) */
 header.top nav .social a,.top nav .social a{background:#F5EEDF;color:#B83124;border-color:#F5EEDF}
 header.top nav .social a:hover,.top nav .social a:hover{background:#B83124;color:#F5EEDF;border-color:#F5EEDF}
+/* Secção do Substack na página inicial (17 dez. 2026) */
+.ss-caixa{background:var(--red);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ss-caixa h2{color:var(--cream);margin:0 0 10px}
+.ss-caixa p{color:var(--cream);font-size:17px;line-height:1.45;margin:0}
+.ss-link{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ss-caixa a.btn{background:var(--cream);color:var(--ink);font-size:24px;padding:18px 28px}
+.ss-link span{color:var(--cream);font-size:18px;font-weight:700}
+@media(max-width:760px){.ss-caixa{grid-template-columns:1fr;padding:22px 20px}.ss-caixa a.btn{font-size:16px;padding:14px 16px;max-width:100%}}
