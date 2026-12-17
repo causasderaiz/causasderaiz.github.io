@@ -55,11 +55,14 @@
     st.q = q;
     clearTimeout(tNum);
     var m = /^\s*(?:conflit[oa]s?\s*|n\.?\s*[ºo°]?\s*)?#?\s*0*(\d{1,4})\s*$/i.exec(q);
-    var porN = m ? LUTAS.find(function (c) { return c.num === Number(m[1]); }) : null;
-    if (porN) {
-      resPesq = { ids: {}, total: 1, sugestoes: [] }; resPesq.ids[porN.id] = true;
+    // Número sozinho: aparece só essa ficha, mais nada (sem PIN nem projetos futuros).
+    st.porNum = !!m;
+    if (m) {
+      var porN = LUTAS.find(function (c) { return c.num === Number(m[1]); });
+      resPesq = { ids: {}, total: porN ? 1 : 0, sugestoes: [] };
+      if (porN) resPesq.ids[porN.id] = true;
       render();
-      tNum = setTimeout(function () { openCausa(porN.id); }, 700);
+      if (porN) tNum = setTimeout(function () { openCausa(porN.id); }, 700);
       return;
     }
     var P = q.trim() ? indicePesquisa() : null;
@@ -426,6 +429,7 @@
     // Dois separadores na lista: "Conflitos hoje" e "Projetos futuros" (Sílvia, 2 dez. 2026: "para que se distingam e não seja muito longo o scroll")
     var futVis = !st.soPins
       ? FL.filter(function (p) {
+          if (st.porNum) return false;
           if (!st.q.trim()) return true;
           var hay = [p.nome, p.local, p.tipo, p.promotor, p.processo, "P" + String(p.num).padStart(2, "0"), FUT_TIPO[p.camada] ? FUT_TIPO[p.camada].join(" ") : "", EN ? "future project" : "projeto futuro"].join(" ").toLowerCase();
           return st.q.toLowerCase().trim().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
@@ -631,6 +635,7 @@
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
   function pinVisivel(p) {
+    if (st.porNum) return false;
     if (st.soPins) return true;
     if (st.est !== "todas") return false;
     if (st.reg && p.reg !== st.reg) return false;
@@ -697,7 +702,7 @@
   });
   function filtrarFuturos() {
     if (!camadaFuturos) return;
-    var mostra = st.futuros !== false && !st.soPins && st.est === "todas" && !st.cats.size && !st.reg;
+    var mostra = st.futuros !== false && !st.soPins && !st.porNum && st.est === "todas" && !st.cats.size && !st.reg;
     if (mostra && !map.hasLayer(camadaFuturos)) camadaFuturos.addTo(map);
     if (!mostra && map.hasLayer(camadaFuturos)) map.removeLayer(camadaFuturos);
   }
