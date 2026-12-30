@@ -10,6 +10,9 @@
 (function () {
   "use strict";
   var LUTAS = window.CAUSAS_DATA || [];
+  // Mapa incorporado (?embed=1, BRAVA): o clique num ponto abre a ficha no causasderaiz.org, num separador novo (Sílvia, 30 dez. 2026).
+  var EMBED = document.documentElement.classList.contains("embed");
+  function irPara(u) { window.open(u + (window.IDIOMA === "en" ? "-en" : "") + ".html", "_blank", "noopener"); }
   // As fichas (texto, fontes) vêm à parte, de /fichas-mapa.json, depois de a página abrir:
   // dentro da página eram 830 KB que prendiam o telemóvel ao carregar (Core Web Vitals, INP; 20 nov. 2026).
   var FICHAS = window.FICHAS_DATA || null;
@@ -210,7 +213,7 @@
     if (!c.ll) return;
     var m = L.marker(c.ll, { icon: icone(c, i), title: c.t, riseOnHover: true }).addTo(camadaPontos);
     m.bindTooltip("<b>" + c.t + "</b><br>" + c.loc + "<br><i>" + c.status + "</i>", { direction: "top", offset: [0, -18] });
-    m.on("click", function () { openCausa(c.id); });
+    m.on("click", function () { if (EMBED) return irPara("/" + c.id); openCausa(c.id); });
     markers[c.id] = m;
   });
 
@@ -625,7 +628,7 @@
   PINS.lista.forEach(function (p) {
     var m = L.marker(p.ll, { icon: L.divIcon({ className: "", iconSize: [34, 22], iconAnchor: [17, 11], html: '<span class="pinpin' + (p.hist ? " hist" : "") + '">PIN</span>' }), title: p.nome, zIndexOffset: -500 }).addTo(camadaPins);
     m.bindTooltip("<b>" + (p.codigo ? p.codigo + " · " : "") + p.nome + "</b><br>" + p.concelho + " · " + p.tipo[EN ? 1 : 0] + "<br><i>" + p.estado[EN ? 1 : 0] + "</i>", { direction: "top", offset: [0, -12] });
-    m.on("click", function () { openPin(p); });
+    m.on("click", function () { if (EMBED && p.caso) return irPara("/" + p.caso); openPin(p); });
     marcadoresPins.push({ p: p, m: m });
   });
   // Os PIN obedecem aos filtros e à pesquisa como os casos (pedido da Sílvia, 24 out. 2026):
@@ -697,7 +700,7 @@
   var marcadoresFuturos = FUT.map(function (p) {
     var m = L.marker(p.ll, { icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17], html: '<span class="futuro">P' + String(p.num).padStart(2, "0") + "</span>" }), title: p.nome, zIndexOffset: -300 }).addTo(camadaFuturos);
     m.bindTooltip("<b>P" + String(p.num).padStart(2, "0") + " · " + escHtml(p.nome) + "</b><br>" + escHtml(p.local) + "<br><i>" + (EN ? "Future project" : "Projeto futuro") + " · " + FUT_TIPO[p.camada][EN ? 1 : 0] + "</i>", { direction: "top", offset: [0, -18] });
-    m.on("click", function () { openFuturo(p); });
+    m.on("click", function () { if (EMBED) return irPara("/P" + String(p.num).padStart(2, "0")); openFuturo(p); });
     return { p: p, m: m };
   });
   function filtrarFuturos() {
