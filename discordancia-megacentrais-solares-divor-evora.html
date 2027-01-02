@@ -91,9 +91,9 @@
       <li>Em baixo de "A minha participação", escolhe <b>Discordância</b>, cola o texto e carrega em <b>Submeter</b>.</li>
     </ol>
     <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">
-      <button type="button" id="copiar" style="padding:12px 22px;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:18px;background:var(--amarelo);cursor:pointer" data-goatcounter-click="discordancia-megacentrais-solares-divor-evora-copiar">Copiar o texto</button>
+      <button type="button" class="copiar" data-alvo="texto" style="padding:12px 22px;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:18px;background:var(--amarelo);cursor:pointer" data-goatcounter-click="discordancia-megacentrais-solares-divor-evora-copiar">Copiar o texto</button>
       <a href="https://participa.pt/pt/consulta/central-fotovoltaica-sol-de-evora" style="padding:12px 22px;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:18px;background:var(--sage)" data-goatcounter-click="discordancia-megacentrais-solares-divor-evora-participa">Abrir o participa.pt</a>
-      <span id="copiado" role="status" style="align-self:center;font-weight:700"></span>
+      <span class="copiado" role="status" style="align-self:center;font-weight:700"></span>
     </p>
     <div id="texto" style="white-space:pre-wrap;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:22px;font-size:17px;line-height:1.55">Assunto: Discordância. Estudo de Impacte Ambiental da Central Fotovoltaica Sol de Évora (AIA 3924), NEWCON40, Unipessoal, Lda., Évora e Arraiolos
 
@@ -116,12 +116,13 @@ O Estudo de Impacte Ambiental documenta a perda significativa de 815 ha de habit
   </div>
 </section>
 <script>
-document.getElementById('copiar').addEventListener('click',function(){
-  var t=document.getElementById('texto').innerText, s=document.getElementById('copiado');
+document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.alvo), t=el.innerText, s=b.parentNode.querySelector('.copiado');
+  document.querySelectorAll('.copiado').forEach(function(x){x.textContent=''});
   function ok(){s.textContent='Texto copiado'}
-  function manual(){var r=document.createRange();r.selectNodeContents(document.getElementById('texto'));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok()}catch(e){s.textContent='Seleciona e copia o texto'}}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok()}catch(e){s.textContent='Seleciona e copia o texto'}}
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,manual)}else{manual()}
-});
+})});
 </script>
 
 </main>
