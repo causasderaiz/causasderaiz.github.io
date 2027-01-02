@@ -157,7 +157,7 @@ header.top nav a.btn{color:var(--ink);border-bottom:3px solid var(--line)}
 .tag.vitoria{background:var(--green);color:var(--cream)}
 .tag.situacao{background:transparent;border-color:var(--red);color:var(--red-dark)}
 .tag.acompanhamento{background:transparent}
-.tag.latente{background:transparent;border-style:dotted;color:var(--ink-soft)}
+.tag.latente{background:#e8d2a4;border-color:#5e8b73;color:#2f4d3f}
 
 .lang{display:flex;gap:6px;align-items:center;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em}
 .lang a{color:var(--cream);border:2px solid rgba(251,246,234,.5);padding:3px 7px;border-radius:99px}
@@ -265,7 +265,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .legend div{display:flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .legend i{width:17px;height:17px;border:3px solid var(--line);border-radius:50%;background:var(--red);flex:none}
 .legend i.sb{background:var(--paper);border-style:dashed}
-.legend i.lat{background:var(--paper);border-style:dotted;opacity:.75}
+.legend i.lat{background:#e8d2a4;border-color:#5e8b73}
 .leaflet-container{font-family:"Space Grotesk",sans-serif}
 #map.tema-classico .leaflet-tile-pane{filter:grayscale(.72) contrast(1.02) sepia(.16) brightness(1.04)}
 #map:not(.tema-classico) .leaflet-tile-pane{filter:brightness(1.35) contrast(1.05) saturate(1.35)}
@@ -281,7 +281,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .pin.vitoria{background:var(--green);color:#fff}
 .pin.ativa{background:var(--red);color:#fff}
 .pin.acompanhamento{background:var(--paper);border-style:dashed;color:var(--ink)}
-.pin.latente{background:var(--paper);border-style:dotted;color:var(--ink-soft);opacity:.75}
+.pin.latente{background:#e8d2a4;border-color:#5e8b73;color:#2f4d3f} /* Latente (Sílvia, 2 jan. 2027): bege com salva */
 .pin.prazo{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--green-bright)}
 .pin.datacenter{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--amarelo)}
 .pin.datacenter.prazo{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--amarelo),0 0 0 8px var(--green-bright)}
@@ -305,7 +305,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .tag.vitoria{background:var(--green);color:var(--cream)}
 .tag.ativa{background:var(--red);color:var(--cream)}
 .tag.acompanhamento{background:transparent}
-.tag.latente{background:transparent;border-style:dotted;color:var(--ink-soft)}
+.tag.latente{background:#e8d2a4;border-color:#5e8b73;color:#2f4d3f}
 .tag.prazo{background:var(--green-bright)}
 .card h3{font-size:23px;margin:0 0 5px;text-transform:none;letter-spacing:0}
 .card .loc{font-size:13px;color:var(--ink-soft);font-weight:500}
@@ -630,7 +630,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .legend div{display:flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .legend i{width:17px;height:17px;border:3px solid var(--line);border-radius:50%;background:var(--red);flex:none}
 .legend i.sb{background:var(--paper);border-style:dashed}
-.legend i.lat{background:var(--paper);border-style:dotted;opacity:.75}
+.legend i.lat{background:#e8d2a4;border-color:#5e8b73}
 .leaflet-container{font-family:"Space Grotesk",sans-serif}
 .leaflet-tile-pane{filter:grayscale(.72) contrast(1.02) sepia(.16) brightness(1.04)}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,253,247,.9)}
@@ -642,7 +642,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .pin.vitoria{background:var(--green);color:#fff}
 .pin.ativa{background:var(--red);color:#fff}
 .pin.acompanhamento{background:var(--paper);border-style:dashed;color:var(--ink)}
-.pin.latente{background:var(--paper);border-style:dotted;color:var(--ink-soft);opacity:.75}
+.pin.latente{background:#e8d2a4;border-color:#5e8b73;color:#2f4d3f} /* Latente (Sílvia, 2 jan. 2027): bege com salva */
 .pin.prazo{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--green-bright)}
 .pin.datacenter{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--amarelo)}
 .pin.datacenter.prazo{box-shadow:3px 3px 0 var(--line),0 0 0 4px var(--amarelo),0 0 0 8px var(--green-bright)}
@@ -665,7 +665,7 @@ h1 .em{color:var(--red)} h1 .em2{color:var(--green-text)}
 .tag.vitoria{background:var(--green);color:var(--cream)}
 .tag.ativa{background:var(--red);color:var(--cream)}
 .tag.acompanhamento{background:transparent}
-.tag.latente{background:transparent;border-style:dotted;color:var(--ink-soft)}
+.tag.latente{background:#e8d2a4;border-color:#5e8b73;color:#2f4d3f}
 .tag.prazo{background:var(--green-bright)}
 .card h3{font-size:23px;margin:0 0 5px;text-transform:none;letter-spacing:0}
 .card .loc{font-size:13px;color:var(--ink-soft);font-weight:500}
